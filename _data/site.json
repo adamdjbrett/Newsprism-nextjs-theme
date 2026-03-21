@@ -2,5 +2,6 @@
   "title": "News Everyday",
   "description": "Newsprism theme ported to Eleventy 3.1.5 using ESM, Nunjucks, and Luxon.",
   "url": "https://example.com",
-  "language": "en-us"
+  "language": "en-us",
+  "favicon": "/img/11ty.svg"
 }
