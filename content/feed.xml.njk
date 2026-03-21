@@ -1,0 +1,25 @@
+---
+permalink: /feed.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0">
+  <channel>
+    <title>{{ site.title }}</title>
+    <link>{{ site.url }}/</link>
+    <description>{{ site.description }}</description>
+    <language>{{ site.language or "en-us" }}</language>
+    {% set latest = newsData.allEntries[0] %}
+    <lastBuildDate>{{ latest.createdOn | rfc822Date if latest else "" }}</lastBuildDate>
+
+    {% for item in newsData.allEntries | top(30,0) %}
+    <item>
+      <title>{{ item.title }}</title>
+      <link>{{ site.url }}/news/{{ item.slug }}/</link>
+      <guid>{{ site.url }}/news/{{ item.slug }}/</guid>
+      <pubDate>{{ item.createdOn | rfc822Date }}</pubDate>
+      <description>{{ item.description | excerpt(35) }}</description>
+    </item>
+    {% endfor %}
+  </channel>
+</rss>

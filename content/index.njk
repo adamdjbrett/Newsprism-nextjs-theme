@@ -1,0 +1,241 @@
+---
+layout: layouts/base.njk
+title: Home
+---
+{% set entries = newsData.allEntries %}
+{% set featured = entries | featured %}
+{% set rest = entries | withoutFeatured %}
+{% set array2 = rest | top(3,0) %}
+{% set array3 = rest | top(12,3) %}
+{% set array4 = rest | top(30,13) %}
+{% set cartoon_Array = newsData.cartoons %}
+{% set obituaries_Array = newsData.obituaries %}
+{% set letter_to_edit_Array = newsData.letters %}
+{% set audio_files_Array = newsData.audio %}
+{% set firstThree_authors = entries | top(3,0) %}
+{% set nextFour_authors = entries | top(4,3) %}
+
+<div class="bg-[#FFF6E3]">
+  <section class="mx-auto px-4 py-3 lg:p-[13px_16px_32px] max-w-[1280px]">
+    <section class="gap-[24px] grid grid-cols-[2fr_1.4fr] max-[1024px]:grid-cols-1 mb-[18px]">
+      <div>
+        <img src="{{ featured.coverImage or '/img/no-image.png' }}" alt="{{ featured.title }}" class="w-full" onerror="this.src='/img/no-image.png'" />
+      </div>
+
+      <div class="flex flex-col gap-[20px]">
+        {% for val in array2 %}
+        <div class="gap-[18px] grid grid-cols-[auto_1fr] max-[500px]:grid-cols-1">
+          <img src="{{ val.coverImage or '/img/no-image.png' }}" class="max-[500px]:w-full h-[134px]" alt="{{ val.title }}" width="212" height="134" onerror="this.src='/img/no-image.png'" />
+          <div class="flex flex-col justify-between h-full">
+            <a href="/news/{{ val.slug }}/" class="mb-[16px] font-normal text-[#131313] text-[20px] hover:underline no-underline">{{ val.title }}</a>
+            <p class="font-inter font-normal text-[#131313] text-[14px]">{{ val.createdOn | postDate('MMM dd, yyyy - hh:mm a') }}</p>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="gap-[12px] grid grid-cols-[2.1fr_auto_1fr] max-[700px]:grid-cols-1 max-[768px]:grid-cols-[1.5fr_auto_1fr]">
+      <div>
+        {% if featured.categories and featured.categories.length %}
+        <div class="flex gap-[12px] flex-wrap">
+          {% for cat_name in featured.categories %}
+          <p class="bg-[#131313] mb-[10px] p-[6px_12px] w-fit font-inter font-normal text-[12px] text-white">{{ cat_name.categoryName }}</p>
+          {% endfor %}
+        </div>
+        {% endif %}
+
+        <a href="/news/{{ featured.slug }}/" class="mb-[10px] text-[#131313] text-[32px] hover:underline no-underline leading-[43px]">{{ featured.title }}</a>
+
+        <p class="mb-[70px] font-inter font-normal text-[#131313] text-[14px]">
+          By <span>{{ featured.authorDetails.firstName }} {{ featured.authorDetails.lastName }}</span>
+          {{ featured.createdOn | postDate('MMM dd, yyyy') }}
+        </p>
+
+        {% if array3[0] %}
+        <div class="gap-[24px] border-[#131313] border-y-[1px] grid grid-cols-[1fr_1.7fr] max-[1024px]:grid-cols-1 p-[20px_0px] border-solid">
+          <div>
+            <a href="/news/{{ array3[0].slug }}/" class="mb-[10px] font-normal text-[#131313] text-[26px] hover:underline no-underline leading-[32px]">{{ array3[0].title }}</a>
+            <p class="line-clamp-4 font-inter font-normal text-[#131313] text-base leading-[24px]">{{ array3[0].description | excerpt(35) }}...</p>
+          </div>
+          <div>
+            <img src="{{ array3[0].coverImage or '/img/no-image.png' }}" alt="{{ array3[0].title }}" class="w-full" onerror="this.src='/img/no-image.png'" />
+          </div>
+        </div>
+        {% endif %}
+
+        {% if array3[1] %}
+        <div class="gap-[24px] border-[#131313] grid grid-cols-[1fr_1.7fr] max-[1024px]:grid-cols-1 p-[20px_0px] border-b-[1px] border-solid">
+          <div>
+            <a href="/news/{{ array3[1].slug }}/" class="mb-[10px] font-normal text-[#131313] text-[26px] hover:underline no-underline leading-[32px]">{{ array3[1].title }}</a>
+            <p class="line-clamp-4 font-inter font-normal text-[#131313] text-base leading-[24px]">{{ array3[1].description | excerpt(35) }}...</p>
+          </div>
+
+          <div class="gap-[10px] grid grid-cols-[1fr_auto_1fr] max-[768px]:grid-cols-1">
+            <div>
+              <img src="{{ array3[1].coverImage or '/img/no-image.png' }}" alt="{{ array3[1].title }}" class="w-full" onerror="this.src='/img/no-image.png'" />
+            </div>
+            <span class="bg-[#13131366] w-[1px] max-[768px]:w-full h-hull max-[768px]:h-[1px]"></span>
+            <ul>
+              {% if array3[2] %}
+              <li class="border-[#13131366] last-of-type:border-0 pb-[10px] last-of-type:pb-0 border-b-[1px] border-solid">
+                <a href="/news/{{ array3[2].slug }}/" class="font-normal text-[#131313] text-[22px] hover:underline no-underline leading-[26px]">{{ array3[2].title }}</a>
+                <p class="line-clamp-4 font-inter font-normal text-[#131313] text-base leading-[24px]">{{ array3[2].description | excerpt(30) }}...</p>
+              </li>
+              {% endif %}
+            </ul>
+          </div>
+        </div>
+        {% endif %}
+
+        {% if array3[3] %}
+        <div class="gap-[24px] border-[#131313] grid grid-cols-[1fr_1.7fr] max-[1024px]:grid-cols-1 p-[20px_0px] border-b-[1px] border-solid">
+          <div>
+            <a href="/news/{{ array3[3].slug }}/" class="mb-[10px] font-normal text-[#131313] text-[26px] hover:underline no-underline leading-[32px]">{{ array3[3].title }}</a>
+            <p class="line-clamp-4 font-inter font-normal text-[#131313] text-base leading-[24px]">{{ array3[3].description | excerpt(35) }}...</p>
+          </div>
+          <div>
+            <img src="{{ array3[3].coverImage or '/img/no-image.png' }}" alt="{{ array3[3].title }}" class="w-full" onerror="this.src='/img/no-image.png'" />
+          </div>
+        </div>
+        {% endif %}
+
+        {% if array3[4] %}
+        <div class="gap-[24px] border-[#131313] grid grid-cols-[1fr_1.7fr] max-[1024px]:grid-cols-1 p-[20px_0px] border-b-[1px] border-solid">
+          <div>
+            <a href="/news/{{ array3[4].slug }}/" class="mb-[10px] font-normal text-[#131313] text-[26px] hover:underline no-underline leading-[32px]">{{ array3[4].title }}</a>
+            <p class="mb-[10px] line-clamp-4 font-inter font-normal text-[#131313] text-base leading-[24px]">{{ array3[4].description | excerpt(35) }}...</p>
+            <h4 class="font-bold text-[#131313] text-[14px] leading-[19px]">{{ array3[4].authorDetails.firstName }} {{ array3[4].authorDetails.lastName }}</h4>
+          </div>
+
+          <div class="gap-[10px] grid grid-cols-[1fr_auto_1fr] max-[768px]:grid-cols-1">
+            <div>
+              <img src="{{ array3[5].coverImage or '/img/no-image.png' }}" alt="{{ array3[5].title }}" class="w-full" onerror="this.src='/img/no-image.png'" />
+            </div>
+            <span class="bg-[#13131366] w-[1px] max-[768px]:w-full h-hull max-[768px]:h-[1px]"></span>
+            <ul>
+              {% if array3[5] %}<li class="border-[#13131366] last-of-type:border-0 mb-[10px] last-of-type:mb-0 pb-[10px] last-of-type:pb-0 border-b-[1px] border-solid"><a href="/news/{{ array3[5].slug }}/" class="font-normal text-[#131313] text-[18px] hover:underline no-underline leading-[22px]">{{ array3[5].title }}</a></li>{% endif %}
+              {% if array3[6] %}<li class="border-[#13131366] last-of-type:border-0 mb-[10px] last-of-type:mb-0 pb-[10px] last-of-type:pb-0 border-b-[1px] border-solid"><a href="/news/{{ array3[6].slug }}/" class="font-normal text-[#131313] text-[18px] hover:underline no-underline leading-[22px]">{{ array3[6].title }}</a></li>{% endif %}
+              {% if array3[7] %}<li class="border-[#13131366] last-of-type:border-0 mb-[10px] last-of-type:mb-0 pb-[10px] last-of-type:pb-0 border-b-[1px] border-solid"><a href="/news/{{ array3[7].slug }}/" class="font-normal text-[#131313] text-[18px] hover:underline no-underline leading-[22px]">{{ array3[7].title }}</a></li>{% endif %}
+            </ul>
+          </div>
+        </div>
+        {% endif %}
+
+        {% if array3[8] %}
+        <div class="gap-[24px] border-[#131313] grid grid-cols-[1fr_1.7fr] max-[1024px]:grid-cols-1 p-[20px_0px] border-b-[1px] border-solid">
+          <div>
+            <a href="/news/{{ array3[8].slug }}/" class="mb-[10px] font-normal text-[#131313] text-[26px] hover:underline no-underline leading-[32px]">{{ array3[8].title }}</a>
+          </div>
+
+          <div class="gap-[10px] grid grid-cols-[1fr_auto_1fr] max-[768px]:grid-cols-1">
+            <div>
+              <img src="{{ array3[8].coverImage or '/img/no-image.png' }}" alt="{{ array3[8].title }}" class="w-full" onerror="this.src='/img/no-image.png'" />
+            </div>
+            <span class="bg-[#13131366] w-[1px] max-[768px]:w-full h-hull max-[768px]:h-[1px]"></span>
+            <ul>
+              {% if array3[9] %}<li class="border-[#13131366] last-of-type:border-0 mb-[10px] last-of-type:mb-0 pb-[10px] last-of-type:pb-0 border-b-[1px] border-solid"><a href="/news/{{ array3[9].slug }}/" class="font-normal text-[#131313] text-[18px] hover:underline no-underline leading-[22px]">{{ array3[9].title }}</a></li>{% endif %}
+              {% if array3[10] %}<li class="border-[#13131366] last-of-type:border-0 mb-[10px] last-of-type:mb-0 pb-[10px] last-of-type:pb-0 border-b-[1px] border-solid"><a href="/news/{{ array3[10].slug }}/" class="font-normal text-[#131313] text-[18px] hover:underline no-underline leading-[22px]">{{ array3[10].title }}</a></li>{% endif %}
+              {% if array3[11] %}<li class="border-[#13131366] last-of-type:border-0 mb-[10px] last-of-type:mb-0 pb-[10px] last-of-type:pb-0 border-b-[1px] border-solid"><a href="/news/{{ array3[11].slug }}/" class="font-normal text-[#131313] text-[18px] hover:underline no-underline leading-[22px]">{{ array3[11].title }}</a></li>{% endif %}
+            </ul>
+          </div>
+        </div>
+        {% endif %}
+      </div>
+
+      <span class="bg-[#13131366] w-[0.5px] h-full"></span>
+
+      <div>
+        {% if audio_files_Array[0] %}
+        <div class="flex max-[700px]:justify-center items-center space-x-[16px] border-[#13131366] py-[20px] border-b last-of-type:border-b-0 border-solid justify-between">
+          <div>
+            <h3 class="mb-[7px] font-[600] font-inter text-[#920406] text-[14px] leading-[24px]">{{ audio_files_Array[0].title }}</h3>
+            <div class="font-inter font-normal text-[#131313] text-[14px] leading-[20px]">{{ audio_files_Array[0].description | safe }}</div>
+          </div>
+          <div>
+            <img src="{{ audio_files_Array[0].coverImage or '/img/no-image.png' }}" alt="{{ audio_files_Array[0].title }}" style="width:103px;height:111px;" onerror="this.src='/img/no-image.png'" />
+          </div>
+        </div>
+        {% endif %}
+
+        {% for val in firstThree_authors %}
+        <div class="flex flex-col items-center border-[#13131366] py-[20px] border-b last-of-type:border-b-0 border-solid">
+          <img src="{{ val.authorDetails.profileImagePath or '/img/profileImage1.svg' }}" alt="{{ val.title }}" style="border-radius:50%;height:60px;width:60px;" onerror="this.src='/img/profileImage1.svg'" />
+          <h3 class="mt-[10px] mb-[7px] font-[600] font-inter text-[#920406] text-[14px] leading-[24px]">{{ val.authorDetails.firstName }} {{ val.authorDetails.lastName }}</h3>
+          <a href="/news/{{ val.slug }}/" class="font-normal text-[#131313] text-[24px] text-center max-[1024px]:text-[20px] hover:underline no-underline leading-[32px] max-[1024px]:leading-normal">{{ val.title }}</a>
+        </div>
+        {% endfor %}
+
+        {% if nextFour_authors[0] %}
+        <div class="gap-[10px] border-[#13131366] grid grid-cols-[1fr_auto_1fr] max-[1024px]:grid-cols-1 py-[20px] border-b-[0.5px] last-of-type:border-b-0 border-solid">
+          {% if nextFour_authors[0] %}
+          <div class="flex flex-col items-center">
+            <img src="{{ nextFour_authors[0].authorDetails.profileImagePath or '/img/profileImage1.svg' }}" alt="{{ nextFour_authors[0].title }}" style="border-radius:50%;height:60px;width:60px;" onerror="this.src='/img/profileImage1.svg'" />
+            <h3 class="mt-[10px] mb-[7px] font-[600] font-inter text-[#920406] text-[14px] leading-[24px]">{{ nextFour_authors[0].authorDetails.firstName }} {{ nextFour_authors[0].authorDetails.lastName }}</h3>
+            <a href="/news/{{ nextFour_authors[0].slug }}/" class="font-normal text-[#131313] text-[18px] text-center leading-[24px] no-underline hover:underline">{{ nextFour_authors[0].title }}</a>
+          </div>
+          {% endif %}
+
+          {% if nextFour_authors[1] %}
+          <span class="bg-[#13131366] w-[0.5px] max-[1024px]:w-full h-full max-[1024px]:h-[0.5px]"></span>
+          <div class="flex flex-col items-center">
+            <img src="{{ nextFour_authors[1].authorDetails.profileImagePath or '/img/profileImage1.svg' }}" alt="{{ nextFour_authors[1].title }}" style="border-radius:50%;height:60px;width:60px;" onerror="this.src='/img/profileImage1.svg'" />
+            <h3 class="mt-[10px] mb-[7px] font-[600] font-inter text-[#920406] text-[14px] leading-[24px]">{{ nextFour_authors[1].authorDetails.firstName }} {{ nextFour_authors[1].authorDetails.lastName }}</h3>
+            <a href="/news/{{ nextFour_authors[1].slug }}/" class="font-normal text-[#131313] text-[18px] text-center leading-[24px] no-underline hover:underline">{{ nextFour_authors[1].title }}</a>
+          </div>
+          {% endif %}
+        </div>
+        {% endif %}
+
+        {% if cartoon_Array[0] %}
+        <div class="border-[#13131366] py-[20px] border-b last-of-type:border-b-0 border-solid">
+          <h2 class="border-[#920406] mx-auto mb-[12px] pb-[6px] border-b border-solid w-fit font-normal text-[#131313] text-base leading-[21px]">TODAY’S CARTOON</h2>
+          <div><img src="{{ cartoon_Array[0].coverImage or '/img/no-image.png' }}" alt="{{ cartoon_Array[0].title }}" class="max-[700px]:mx-auto" onerror="this.src='/img/no-image.png'" /></div>
+        </div>
+        {% endif %}
+
+        {% if letter_to_edit_Array[0] %}
+        <div class="border-[#13131366] py-[20px] border-b last-of-type:border-b-0 border-solid">
+          <h2 class="border-[#920406] mx-auto mb-[12px] pb-[6px] border-b border-solid w-fit font-normal text-[#131313] text-base leading-[21px]">LETTER TO THE EDITOR</h2>
+          <div class="flex justify-center items-center mt-[30px] mb-[16px]"><img src="/img/sample-template12.svg" alt="sample template" /></div>
+          <a href="/news/{{ letter_to_edit_Array[0].slug }}/" class="no-underline hover:underline"><h3 class="mb-[10px] font-normal text-[#131313] text-[24px] text-center leading-[32px]">{{ letter_to_edit_Array[0].title }}</h3></a>
+          <p class="mb-[18px] line-clamp-3 font-inter font-normal text-[#131313] text-base text-center">{{ letter_to_edit_Array[0].description | excerpt(35) }}...</p>
+        </div>
+        {% endif %}
+
+        {% if obituaries_Array[0] %}
+        <div class="border-[#13131366] py-[20px] border-b last-of-type:border-b-0 border-solid">
+          <h2 class="border-[#920406] mx-auto mb-[12px] pb-[6px] border-b border-solid w-fit font-normal text-[#131313] text-base leading-[21px]">OBITUARIES</h2>
+          <div class="flex justify-center items-center mt-[30px] mb-[16px]"><img src="{{ obituaries_Array[0].coverImage or '/img/no-image.png' }}" alt="{{ obituaries_Array[0].title }}" onerror="this.src='/img/no-image.png'" /></div>
+          <a href="/news/{{ obituaries_Array[0].slug }}/" class="block border-[#13131366] mb-[10px] pb-[16px] border-b-[0.5px] border-solid font-normal text-[#131313] text-[24px] text-center hover:underline no-underline leading-[32px]">{{ obituaries_Array[0].title }}</a>
+          <div class="gap-[12px] grid grid-cols-[1fr_auto_1fr] max-[1024px]:grid-cols-1">
+            {% if obituaries_Array[1] %}<a href="/news/{{ obituaries_Array[1].slug }}/" class="font-normal text-[#131313] text-[18px] text-center leading-[25px] no-underline hover:underline">{{ obituaries_Array[1].title }}</a>{% endif %}
+            <span class="bg-[#13131366] w-[0.5px] w-full h-full max-[1024px]:h-[0.5px]"></span>
+            {% if obituaries_Array[2] %}<a href="/news/{{ obituaries_Array[2].slug }}/" class="font-normal text-[#131313] text-[18px] text-center leading-[25px] no-underline hover:underline">{{ obituaries_Array[2].title }}</a>{% endif %}
+          </div>
+        </div>
+        {% endif %}
+      </div>
+    </section>
+
+    {% if array4.length %}
+    <section class="py-[20px]">
+      <div class="flex justify-between items-center space-x-3">
+        <h2 class="mb-[42px] font-normal text-[#131313] text-[32px]">More from News</h2>
+      </div>
+      <div class="relative">
+        <div class="gap-[20px] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 overflow-hidden">
+          {% for val in array4 | top(10,0) %}
+          <a href="/news/{{ val.slug }}/" class="hover:underline min-w-[234px] no-underline">
+            <div class="mb-[17px] overflow-hidden">
+              <img src="{{ val.coverImage or '/img/no-image.png' }}" alt="{{ val.title }}" class="w-full h-[154px]" onerror="this.src='/img/no-image.png'" />
+            </div>
+            <h3 class="font-normal text-[#131313] text-[18px] leading-[24px] tracking-[1px]">{{ val.title }}</h3>
+          </a>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+    {% endif %}
+  </section>
+</div>

@@ -1,0 +1,123 @@
+---
+layout: layouts/base.njk
+---
+{% set firstCategory = entry.categories[0].categorySlug if entry.categories and entry.categories[0] else 'news' %}
+{% set sameCategoryEntries = newsData.byCategory[firstCategory] or [] %}
+{% set moreNews = newsData.byCategory.news or newsData.homeEntries %}
+{% set popularList = (newsData.byCategory.news or newsData.homeEntries) | top(3,0) %}
+{% set tagsArray = entry.tags | splitTags %}
+
+<section class="mx-auto p-[13px_16px_32px] max-w-[1280px]">
+  <h1 class="mb-[10px] font-normal text-[#131313] text-[50px] leading-[68px]">{{ entry.title }}</h1>
+
+  <section class="gap-[12px] border-[#131313] grid grid-cols-[3.1fr_294px] max-[700px]:grid-cols-1 max-[768px]:grid-cols-[1.5fr_1fr] pt-[53px] pb-[53px] border-b-[0.5px] border-solid">
+    <div class="my-custom-container p-6 bg-[#FFF6E3]">
+      <div class="my-custom-content text-gray-800 text-base leading-relaxed">{{ entry.description | safe }}</div>
+    </div>
+
+    <div class="flex flex-col h-full">
+      <div class="mb-[30px] pl-[12px] max-[700px]:pl-0">
+        <div class="border-[#13131366] mb-[20px] pb-[20px] border-b border-solid">
+          <h3 class="mb-[6px] font-[600] font-inter text-[#131313] text-[16px] leading-[19px]">{{ entry.authorDetails.firstName }} {{ entry.authorDetails.lastName }}</h3>
+          <p class="font-inter font-normal text-[#131313D4] text-[16px] leading-[19px]">{{ entry.authorDetails.roleName }}</p>
+        </div>
+
+        <div class="border-[#13131366] mb-[20px] pb-[20px] border-b border-solid">
+          <p class="mb-[16px] font-inter font-normal text-[#13131399] text-[14px] leading-[24px]">{{ entry.createdOn | postDate('MMM dd, yyyy - hh:mm a') }}</p>
+          <div class="flex items-center">
+            <img src="/img/notification.svg" alt="views" />
+            <h3 class="font-inter font-medium text-[#131313] text-base leading-[19px] ms-[6px]">{{ entry.viewCount }}</h3>
+            <p class="font-inter font-normal text-[#131313] text-base leading-[24px] ms-[4px]">Interested in this article</p>
+          </div>
+        </div>
+
+        <ul class="flex items-center space-x-[30px]">
+          <li><a href="#" aria-label="Facebook"><img src="/img/facebook.svg" alt="facebook" /></a></li>
+          <li><a href="#" aria-label="Whatsapp"><img src="/img/whatsapp.svg" alt="whatsapp" /></a></li>
+          <li><a href="#" aria-label="Instagram"><img src="/img/instagram.svg" alt="instagram" /></a></li>
+        </ul>
+      </div>
+
+      <div class="border-[#13131366] pl-[12px] max-[700px]:pl-0 border-l max-[700px]:border-l-0 border-solid">
+        <div>
+          <h3 class="border-[#131313] pb-[10px] border-b border-solid font-normal text-[#131313] text-[18px] leading-[24px]">More Stories</h3>
+          <ul>
+            {% for item in sameCategoryEntries %}
+              {% if item.slug != entry.slug and loop.index <= 6 %}
+              <li>
+                <a href="/news/{{ item.slug }}/" class="flex items-start gap-[10px] border-[#13131366] py-[10px] border-b-[0.5px] border-solid group no-underline hover:underline">
+                  <div class="min-w-[83px] h-[83px]"><img src="{{ item.coverImage or '/img/no-image.png' }}" alt="{{ item.title }}" style="width:83px;height:83px;" onerror="this.src='/img/no-image.png'" /></div>
+                  <h4 class="font-normal text-[#131313] text-[14px] leading-[19px]">{{ item.title }}</h4>
+                </a>
+              </li>
+              {% endif %}
+            {% endfor %}
+          </ul>
+        </div>
+
+        <div class="mt-[20px]">
+          <h3 class="border-[#131313] pb-[10px] border-b border-solid font-normal text-[#131313] text-[18px] leading-[24px]">Popular Post</h3>
+          <ul>
+            {% if popularList[0] %}
+            <li class="py-[10px]">
+              <a href="/news/{{ popularList[0].slug }}/" class="block relative max-[700px]:mx-auto max-[700px]:w-fit no-underline hover:underline">
+                <div class="overflow-hidden group"><img src="{{ popularList[0].coverImage or '/img/no-image.png' }}" alt="{{ popularList[0].title }}" class="group-hover:scale-[1.1] transition-all w-[293px]" style="height:250px;width:293px;" onerror="this.src='/img/no-image.png'" /></div>
+                <div class="bottom-[16px] left-[16px] absolute">
+                  <h4 class="mb-[4px] font-normal text-[#B7AEAB] text-[18px] leading-[24px]">{{ popularList[0].title }}</h4>
+                  <p class="font-inter font-normal text-[#B7AEAB] text-[14px]">- {{ popularList[0].createdOn | postDate('MMM dd, yyyy') }}</p>
+                </div>
+              </a>
+            </li>
+            {% endif %}
+            {% if popularList[1] %}
+            <li>
+              <a href="/news/{{ popularList[1].slug }}/" class="flex items-start gap-[10px] border-[#13131366] py-[10px] border-b-[0.5px] border-solid group no-underline hover:underline">
+                <div class="min-w-[83px]"><img src="{{ popularList[1].coverImage or '/img/no-image.png' }}" alt="{{ popularList[1].title }}" style="height:83px;width:83px;" onerror="this.src='/img/no-image.png'" /></div>
+                <h4 class="font-normal text-[#131313] text-[14px] leading-[19px]">{{ popularList[1].title }}</h4>
+              </a>
+            </li>
+            {% endif %}
+            {% if popularList[2] %}
+            <li>
+              <a href="/news/{{ popularList[2].slug }}/" class="flex items-start gap-[10px] border-[#13131366] py-[10px] border-b-[0.5px] border-solid group no-underline hover:underline">
+                <div class="min-w-[83px]"><img src="{{ popularList[2].coverImage or '/img/no-image.png' }}" alt="{{ popularList[2].title }}" style="height:83px;width:83px;" onerror="this.src='/img/no-image.png'" /></div>
+                <h4 class="font-normal text-[#131313] text-[14px] leading-[19px]">{{ popularList[2].title }}</h4>
+              </a>
+            </li>
+            {% endif %}
+          </ul>
+        </div>
+
+        <div class="mt-[20px]">
+          <h3 class="border-[#131313] mb-[20px] pb-[10px] border-b border-solid font-normal text-[#131313] text-[18px] leading-[24px]">Tags</h3>
+          <ul class="flex flex-wrap items-center gap-[7px]">
+            {% for tag in tagsArray %}
+            <li><span class="inline-block border-[#00000038] hover:border-[#000000] p-[10px_14px] border border-solid font-inter font-normal text-[#000000] text-[14px] leading-[16px]">{{ tag }}</span></li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-[20px]">
+    <div class="flex justify-between items-center space-x-3">
+      <h2 class="mb-[42px] font-normal text-[#131313] text-[32px]">More from News</h2>
+    </div>
+
+    <div class="relative">
+      <div class="gap-[20px] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 overflow-hidden">
+        {% for val in moreNews %}
+          {% if val.slug != entry.slug and loop.index <= 10 %}
+          <a href="/news/{{ val.slug }}/" class="hover:underline min-w-[234px] no-underline">
+            <div class="mb-[17px] overflow-hidden">
+              <img src="{{ val.coverImage or '/img/no-image.png' }}" alt="{{ val.title }}" class="w-full h-[154px]" onerror="this.src='/img/no-image.png'" />
+            </div>
+            <h3 class="font-normal text-[#131313] text-[18px] leading-[24px] tracking-[1px]">{{ val.title }}</h3>
+          </a>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+</section>

@@ -1,0 +1,15 @@
+---
+layout: layouts/base.njk
+title: Categories
+permalink: /news/category/
+---
+<section class="mx-auto px-4 py-3 lg:p-[13px_16px_32px] max-w-[1280px]">
+  <h1 class="mb-[42px] font-normal text-[#131313] text-[32px]">News Categories</h1>
+  <ul class="flex flex-wrap items-center gap-[7px]">
+    {% for item in newsData.categories %}
+      {% if item.categorySlug != 'news' %}
+      <li><a href="/news/category/{{ item.categorySlug }}/" class="inline-block border-[#00000038] hover:border-[#000000] p-[10px_14px] border border-solid font-inter font-normal text-[#000000] text-[14px] leading-[16px] no-underline hover:underline">{{ item.categoryName }}</a></li>
+      {% endif %}
+    {% endfor %}
+  </ul>
+</section>

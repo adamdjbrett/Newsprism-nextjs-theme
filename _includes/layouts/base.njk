@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="{{ site.language or 'en-us' }}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% if title %}{{ title }} | {% endif %}{{ site.title }}</title>
+    <meta name="description" content="{{ description or site.description }}" />
+    <meta name="generator" content="{{ eleventy.generator }}" />
+    <meta name="robots" content="index,follow" />
+    <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="/feed.xml" />
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography,aspect-ratio,line-clamp,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="/assets/css/main.css" />
+  </head>
+  <body class="bg-[#FFF6E3] dark:bg-[#FFF6E3]">
+    {% set navCategories = newsData.categories %}
+    {% set trendingEntries = newsData.allEntries | top(4,0) %}
+
+    <div class="bg-[#FFF6E3] font-serif">
+      <header class="mx-auto px-4 max-w-[1280px]">
+        <h1 class="border-[#131313] p-[13px] border-b border-solid font-normal text-[#131313] text-[40px] text-center leading-[54px]">
+          <a href="/" class="no-underline hover:underline">{{ site.title }}</a>
+        </h1>
+
+        <div class="flex justify-between items-center border-[#131313] py-[10px] lg:py-0 border-b border-solid w-full max-w-[1280px]">
+          <div class="flex flex-col lg:items-center gap-[1.5vw] bg-[transparent] py-0 w-auto">
+            <ul class="flex lg:flex-row flex-col gap-[30px] lg:py-[20px] w-full lg:w-auto">
+              <li>
+                <a href="/" class="font-inter font-medium text-[#131313] text-[14px] leading-[17px] hover:text-[#920406] no-underline">Home</a>
+              </li>
+              {% for item in navCategories %}
+                {% if item.categorySlug != "news" and item.categorySlug != "cartoon" and item.categorySlug != "obituaries" and item.categorySlug != "letter-to-the-editor" and item.categorySlug != "audio-files" %}
+                <li>
+                  <a href="/news/category/{{ item.categorySlug }}/" class="font-inter font-medium text-[#131313] text-[14px] leading-[17px] hover:text-[#920406] no-underline">{{ item.categoryName }}</a>
+                </li>
+                {% endif %}
+              {% endfor %}
+            </ul>
+          </div>
+        </div>
+
+        {% if trendingEntries.length %}
+        <div class="flex justify-between items-center space-x-3 border-[#131313] px-4 lg:px-0 py-[20px] border-b border-solid">
+          <div class="flex items-center space-x-6">
+            <span class="flex justify-center items-center bg-[#920406] hover:bg-[#7e1d1e] px-2 h-[25px] font-inter font-medium text-sm text-white no-underline">TRENDING</span>
+            <a href="/news/{{ trendingEntries[0].slug }}/" class="line-clamp-1 font-inter font-medium text-[#131313] text-base no-underline hover:underline">{{ trendingEntries[0].title }}</a>
+          </div>
+          <div class="flex items-center space-x-1">
+            <a href="{% if trendingEntries[1] %}/news/{{ trendingEntries[1].slug }}/{% else %}/news/{{ trendingEntries[0].slug }}/{% endif %}" class="flex justify-center items-center bg-[#920406] hover:bg-[#7e1d1e] w-6 h-6">
+              <img src="/img/left-arrow.svg" alt="Previous trending" />
+            </a>
+            <a href="{% if trendingEntries[2] %}/news/{{ trendingEntries[2].slug }}/{% else %}/news/{{ trendingEntries[0].slug }}/{% endif %}" class="flex justify-center items-center bg-[#920406] hover:bg-[#7e1d1e] w-6 h-6">
+              <img src="/img/right-arrow.svg" alt="Next trending" />
+            </a>
+          </div>
+        </div>
+        {% endif %}
+      </header>
+
+      {{ content | safe }}
+
+      <footer class="mx-auto px-4 max-w-[1280px] border-[#13131366] py-[20px] border-t border-solid">
+        <p class="font-inter font-normal text-[#13131399] text-[14px]">© {% year %} {{ site.title }}.</p>
+      </footer>
+    </div>
+  </body>
+</html>
