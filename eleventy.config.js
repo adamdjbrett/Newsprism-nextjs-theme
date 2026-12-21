@@ -18,7 +18,7 @@ function stripHtml(html = "") {
 
 export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ public: "." });
-  eleventyConfig.addPassthroughCopy({ "content/assets": "assets" });
+  eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
 
   eleventyConfig.addFilter("postDate", (value, format = "MMM dd, yyyy - hh:mm a") => {
     const date = toDate(value);
@@ -75,7 +75,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addShortcode("year", () => DateTime.now().toFormat("yyyy"));
 
   eleventyConfig.addCollection("newsEntries", (collectionApi) => {
-    return collectionApi.getFilteredByGlob("content/news/*.njk").filter((item) => item.data.entry);
+    return collectionApi.getFilteredByGlob("src/news/*.njk").filter((item) => item.data.entry);
   });
 
   return {
@@ -83,9 +83,7 @@ export default function (eleventyConfig) {
     htmlTemplateEngine: "njk",
     dataTemplateEngine: "njk",
     dir: {
-      input: "content",
-      includes: "../_includes",
-      data: "../_data",
+      input: "src",
       output: "_site"
     }
   };
